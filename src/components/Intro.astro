@@ -1,0 +1,74 @@
+---
+const portrait = import.meta.env.BASE_URL + 'images/intro/01-intacta.webp';
+---
+<section id="intro" hidden aria-labelledby="film-title">
+  <div class="world" aria-hidden="true">
+    <div class="portrait">
+      <img class="face" src={portrait} width="632" height="742" alt="" fetchpriority="high" />
+      <img class="cap" src={portrait} width="632" height="742" alt="" />
+    </div>
+  </div>
+  <header><span>Mario Úbeda</span><button id="skip">Omitir intro ↗</button></header>
+  <div class="credits"><p class="label">Portfolio personal</p><h2 id="film-title" lang="en">Inside<br/><em>my mind.</em></h2>
+  <button id="enter">Entrar <span aria-hidden="true">→</span></button></div>
+</section>
+<script>
+  const intro = document.querySelector<HTMLElement>('#intro')!;
+  const main = document.querySelector<HTMLElement>('main')!;
+  const portrait = intro.querySelector<HTMLElement>('.portrait')!;
+  const world = intro.querySelector<HTMLElement>('.world')!;
+  const cap = intro.querySelector<HTMLElement>('.cap')!;
+  const credits = intro.querySelector<HTMLElement>('.credits')!;
+  const enter = document.querySelector<HTMLButtonElement>('#enter')!;
+  const skip = document.querySelector<HTMLButtonElement>('#skip')!;
+  const replay = document.querySelector<HTMLButtonElement>('#replay')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  function show() {
+    intro.hidden = false;
+    main.inert = true;
+    world.removeAttribute('style');
+    cap.removeAttribute('style');
+    credits.removeAttribute('style');
+    enter.disabled = false;
+  }
+  function finish() {
+    cancelAnimationFrame(frame);
+    intro.hidden = true;
+    main.inert = false;
+    main.focus();
+  }
+  function play() {
+    if (motion.matches) return finish();
+    enter.disabled = true;
+    skip.focus();
+    const box = portrait.getBoundingClientRect();
+    const x = box.x + box.width * .51;
+    const y = box.y + box.height * .265;
+    const start = performance.now();
+    function draw(now: number) {
+      const t = Math.min(1, (now-start)/3200);
+      const lift = t*t*(3-2*t);
+      const zoom = Math.exp(4.5*t*t);
+      const cx = x + (innerWidth/2-x)*lift;
+      const cy = y + (innerHeight/2-y)*lift;
+      world.style.transformOrigin = x + 'px ' + y + 'px';
+      world.style.transform = 'translate('+ (cx-x)+'px,'+(cy-y)+'px) scale('+zoom+')';
+      cap.style.transform = 'perspective(700px) translate('+(-7*lift)+'%,'+(-20*lift)+'%) rotate('+(-12*lift)+'deg) rotateX('+(22*lift)+'deg)';
+      const rx = Math.max(.01, box.width*.17*lift*zoom);
+      const openingY = cy + box.height * .027 * (1-lift) * zoom;
+      const ry = Math.max(.01, box.height*.047*lift*zoom);
+      intro.style.maskImage = 'radial-gradient(ellipse '+rx+'px '+ry+'px at '+cx+'px '+openingY+'px,transparent 96%,black 100%)';
+      credits.style.opacity = String(Math.max(0,1-t*4));
+      if(t<1 && !motion.matches) frame=requestAnimationFrame(draw);
+      else finish();
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  enter.onclick=play;
+  skip.onclick=finish;
+  document.querySelector<HTMLAnchorElement>('.skip-link')!.onclick=finish;
+  replay.hidden=false;
+  replay.onclick=()=>{intro.style.maskImage='none';show();enter.focus();};
+  if(location.hash!=='#contenido') show();
+</script>

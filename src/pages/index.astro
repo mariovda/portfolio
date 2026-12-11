@@ -1,17 +1,13 @@
 ---
-import SiteHeader from '../components/SiteHeader.astro';
-import ProfileHero from '../components/ProfileHero.astro';
-import ProjectPrelude from '../components/ProjectPrelude.astro';
 import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
 ---
-
-<Layout
-  title="Mario Úbeda · Ingeniería Informática"
-  description="Portfolio de Mario Úbeda, estudiante de Ingeniería Informática en la UCLM. Inteligencia artificial, matemáticas y computación en la nube."
->
-  <SiteHeader />
+<Layout title="Inside My Mind · Mario Úbeda" description="Portfolio de Mario Úbeda, estudiante de Ingeniería Informática en la UCLM.">
   <main id="contenido" tabindex="-1">
-    <ProfileHero />
-    <ProjectPrelude />
+    <p class="label">Mario Úbeda / Portfolio</p>
+    <h1>Mario <em>Úbeda.</em></h1>
+    <p class="bio">Estudio cuarto de Ingeniería Informática en la UCLM, con especialización en Tecnologías de la Información.</p>
+    <button id="replay" hidden>↶ &nbsp; Repetir introducción</button>
   </main>
+  <Intro />
 </Layout>

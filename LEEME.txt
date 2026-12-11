@@ -1,0 +1,6 @@
+Inside My Mind — Obsidian V3
+Abre PORTADA-PROTOTIPO.html en el navegador (con la carpeta public al lado).
+El prototipo empieza después de la introducción; el vídeo aprobado ya está en tu proyecto Astro y no se incluye aquí.
+Los diez espacios y el retrato están en public/images/spaces. PORTADA-CODEX.md contiene las instrucciones.
+RECURSOS.json identifica dimensiones y tamaño de cada imagen.
+Contenido provisional; no publicar todavía.

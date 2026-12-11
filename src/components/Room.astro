@@ -1,0 +1,11 @@
+---
+import {asset, spaces} from '../data/spaces';
+interface Props { index: number }
+const {index} = Astro.props;
+const space = spaces[index];
+---
+<section id={space.id} class={'room '+space.id} aria-labelledby={'title-'+space.id} tabindex="-1">
+  <h2 id={'title-'+space.id}><small>{space.number}</small>{space.name}</h2>
+  <img class="scene" src={asset(space.room.archivo)} width={space.room.dimensiones[0]} height={space.room.dimensiones[1]} loading="lazy" decoding="async" alt={space.alt} />
+  <div class="room-copy"><slot /></div>
+</section>

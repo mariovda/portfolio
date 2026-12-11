@@ -1,0 +1,112 @@
+[
+  {
+    "apartado": "Sobre mí",
+    "tipo": "miniatura",
+    "archivo": "public/images/spaces/01-sobre-mi.webp",
+    "dimensiones": [
+      1200,
+      703
+    ],
+    "bytes": 261502,
+    "origen": "recurso optimizado aprobado de Obsidian v2"
+  },
+  {
+    "apartado": "Sobre mí",
+    "tipo": "interior",
+    "archivo": "public/images/spaces/01-sobre-mi-interior.webp",
+    "dimensiones": [
+      1448,
+      1086
+    ],
+    "bytes": 232542,
+    "origen": "estudio_moderno_con_luz_cálida_y_arte_italiano.png"
+  },
+  {
+    "apartado": "Formación",
+    "tipo": "miniatura",
+    "archivo": "public/images/spaces/02-formacion.webp",
+    "dimensiones": [
+      1200,
+      718
+    ],
+    "bytes": 285354,
+    "origen": "recurso optimizado aprobado de Obsidian v2"
+  },
+  {
+    "apartado": "Formación",
+    "tipo": "interior",
+    "archivo": "public/images/spaces/02-formacion-interior.webp",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 256100,
+    "origen": "biblioteca_formación_luz_y_conocimiento.png"
+  },
+  {
+    "apartado": "Proyectos",
+    "tipo": "miniatura",
+    "archivo": "public/images/spaces/03-proyectos.webp",
+    "dimensiones": [
+      1200,
+      686
+    ],
+    "bytes": 223640,
+    "origen": "recurso optimizado aprobado de Obsidian v2"
+  },
+  {
+    "apartado": "Proyectos",
+    "tipo": "interior",
+    "archivo": "public/images/spaces/03-proyectos-interior.webp",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 171162,
+    "origen": "a_highly_detailed_realistic_cinematic_interior_w.png"
+  },
+  {
+    "apartado": "Laboratorio",
+    "tipo": "miniatura",
+    "archivo": "public/images/spaces/04-laboratorio.webp",
+    "dimensiones": [
+      1177,
+      900
+    ],
+    "bytes": 212858,
+    "origen": "recurso optimizado aprobado de Obsidian v2"
+  },
+  {
+    "apartado": "Laboratorio",
+    "tipo": "interior",
+    "archivo": "public/images/spaces/04-laboratorio-interior.webp",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 234988,
+    "origen": "a_modern_high_end_architectural_office_lab_interi.png"
+  },
+  {
+    "apartado": "CV y contacto",
+    "tipo": "miniatura",
+    "archivo": "public/images/spaces/05-contacto.webp",
+    "dimensiones": [
+      1200,
+      720
+    ],
+    "bytes": 261616,
+    "origen": "recurso optimizado aprobado de Obsidian v2"
+  },
+  {
+    "apartado": "CV y contacto",
+    "tipo": "interior",
+    "archivo": "public/images/spaces/05-contacto-interior.webp",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 248136,
+    "origen": "a_highly_detailed_photorealistic_interior_terrace.png"
+  }
+]

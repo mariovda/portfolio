@@ -1,13 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Intro from '../components/Intro.astro';
+import Atlas from '../components/Atlas.astro';
+import Room from '../components/Room.astro';
+import '../styles/obsidian.css';
 ---
-<Layout title="Inside My Mind · Mario Úbeda" description="Portfolio de Mario Úbeda, estudiante de Ingeniería Informática en la UCLM.">
+<Layout title="Inside My Mind · Mario Úbeda" description="Perfil, formación e intereses de Mario Úbeda, estudiante de Ingeniería Informática en la UCLM.">
   <main id="contenido" tabindex="-1">
-    <p class="label">Mario Úbeda / Portfolio</p>
-    <h1>Mario <em>Úbeda.</em></h1>
-    <p class="bio">Estudio cuarto de Ingeniería Informática en la UCLM, con especialización en Tecnologías de la Información.</p>
-    <button id="replay" hidden>↶ &nbsp; Repetir introducción</button>
-  </main>
-  <Intro />
+    <Atlas />
+    <Room index={0}><p class="personal-note">Me interesan las preguntas que conectan las matemáticas con la informática.</p><p>La lógica y la estrategia son dos formas de acercarme a esos problemas. En la universidad he orientado mi formación hacia las Tecnologías de la Información, con una estancia Erasmus en Padova.</p></Room>
+    <Room index={1}><dl class="academic"><div><dt>Universidad</dt><dd>Ingeniería Informática<small>UCLM · Cuarto curso · Tecnologías de la Información</small></dd></div><div><dt>Internacional</dt><dd>Erasmus en Padova<small>Italia</small></dd></div><div><dt>En preparación</dt><dd>Microsoft Azure AZ-104</dd></div></dl></Room>
+    <Room index={2}><h3>Índice de proyectos</h3><p>La selección de trabajos está pendiente de publicación.</p><a class="text-link" href="#laboratorio">Explorar el laboratorio ↓</a></Room>
+    <Room index={3}><h3>Líneas de interés</h3><ul class="interests"><li>Inteligencia artificial</li><li>Matemáticas y lógica</li><li>Estrategia</li><li>Computación en la nube</li></ul></Room>
+    <Room index={4}><p>El CV y las vías de contacto estarán disponibles aquí cuando estén confirmados.</p><a class="text-link" href="#inicio">Volver a la portada ↑</a></Room>
+    <footer><span>Mario Úbeda</span><button id="replay" hidden>↶ Repetir introducción</button></footer>
+  </main><Intro />
 </Layout>

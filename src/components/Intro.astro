@@ -87,9 +87,11 @@ const base = import.meta.env.BASE_URL;
   else film.addEventListener('loadeddata', useDecodedFrame, { once: true });
   replay.hidden = false;
   replay.addEventListener('click', () => {
-    if (location.hash === '#contenido') history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
     show();
   });
-  if (location.hash === '#contenido') finish();
+  if (location.hash && document.getElementById(location.hash.slice(1))) { intro.hidden = true; }
+
   else main.inert = true;
 </script>

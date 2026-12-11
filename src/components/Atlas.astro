@@ -1,0 +1,23 @@
+---
+import { asset, spaces } from '../data/spaces';
+---
+<header class="bar">
+  <a class="brand" href="#inicio" lang="en">Inside my mind<span>.</span></a>
+  <nav aria-label="Apartados">{spaces.map(s => <a href={'#'+s.id}>{s.name}</a>)}</nav>
+</header>
+<section class="atlas" id="inicio" aria-labelledby="name">
+  <div class="identity">
+    <div><p class="meta">Ingeniería Informática · UCLM</p>
+      <h1 id="name">Mario <em>Úbeda.</em></h1>
+      <p class="lead">Estudiante de cuarto curso, especializado en Tecnologías de la Información.</p>
+    </div>
+    <img class="portrait" src={asset('images/spaces/mario.webp')} width="750" height="750" alt="Mario Úbeda" />
+  </div>
+  <nav class="map" aria-label="Explorar los cinco espacios">
+    {spaces.map(s => <a href={'#'+s.id}>
+      <img width={s.thumb.dimensiones[0]} height={s.thumb.dimensiones[1]} src={asset(s.thumb.archivo)}
+        srcset={asset('images/spaces/small/'+s.id+'.webp')+' 440w, '+asset(s.thumb.archivo)+' '+s.thumb.dimensiones[0]+'w'} sizes="(max-width: 700px) 42vw, 17vw" alt="" />
+      <span class="map-label"><small>{s.number}</small>{s.name}<i aria-hidden="true">↘</i></span>
+    </a>)}
+  </nav>
+</section>

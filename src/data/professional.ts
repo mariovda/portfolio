@@ -1,37 +1,31 @@
+interface Illustration { src: string; alt: string }
 export interface Project {
   id: string;
   title: string;
   context: string;
-  problem: string;
-  solution: string;
   technologies: string[];
+  description?: string;
+  problem?: string;
+  solution?: string;
   architecture?: string;
   contribution?: string;
-  difficulties?: string;
   results?: string;
   evidence?: string;
   repository?: string;
   demo?: string;
+  screenshots?: Illustration[];
+  diagrams?: Illustration[];
 }
-
 export const projects: Project[] = [
-  {
-    id: 'calculadora', title: 'Calculadora distribuida', context: 'Proyecto académico · Sistemas distribuidos',
+  { id: 'calculadora', title: 'Sistema distribuido con Kafka y ZeroC Ice', context: 'Sistemas distribuidos',
     problem: 'Tramitar solicitudes de cálculo entre componentes distribuidos.',
-    solution: 'El proyecto combina middleware, mensajería y validación de solicitudes JSON.',
+    solution: 'La calculadora combina middleware, mensajería y validación de solicitudes JSON.',
     technologies: ['Python', 'Apache Kafka', 'ZeroC Ice', 'Docker Compose'],
-    evidence: 'El repositorio privado ssddExtraordinaria contiene un archivo de pruebas con ocho escenarios definidos. Su ejecución está pendiente de verificar.',
-  },
-  {
-    id: 'portfolio', title: 'Inside My Mind', context: 'Diseño y desarrollo web · En desarrollo',
-    problem: 'Representar cinco facetas de un perfil personal y permitir una consulta profesional directa.',
-    solution: 'Cinco maquetas enlazan con sus interiores. Los enlaces HTML sostienen el recorrido y el vídeo introduce la portada.',
-    architecture: 'Astro genera HTML estático a partir de componentes y datos tipados. Las imágenes WebP conservan su encuadre y los experimentos se activan al abrirlos.',
-    technologies: ['Astro', 'JavaScript', 'CSS', 'SVG', 'WebP', 'Vídeo MP4'],
-    evidence: 'El proceso creativo utiliza herramientas de inteligencia artificial. Mario seleccionó los recursos aprobados y definió la dirección artística. Codex ha asistido en la implementación y las comprobaciones.',
-  },
+    evidence: 'El archivo de pruebas contiene ocho escenarios definidos. Su ejecución está pendiente de verificar.' },
+  { id: 'festivales', title: 'Aplicación de gestión de festivales', context: 'Pendiente de recuperar y documentar', technologies: ['C#', '.NET', 'WPF', 'XAML'] },
+  { id: 'grafos', title: 'Análisis de datos mediante grafos', context: 'Pendiente de recuperar y documentar', technologies: ['Java', 'BFS', 'DFS', 'CSV'] },
+  { id: 'balonmano', title: 'Proyecto web de balonmano', context: 'Documentación y evidencias en revisión', technologies: ['Desarrollo web', 'SEO', 'Keyword Mapping'] },
 ];
-
-export const contact: { cv?: string; github: string; email?: string; linkedin?: string } = {
-  github: 'https://github.com/mariovda29',
+export const contact: { location: string; cv?: string; github?: string; email?: string; linkedin?: string } = {
+  location: 'Ciudad Real, España',
 };

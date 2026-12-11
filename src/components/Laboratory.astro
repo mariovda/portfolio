@@ -1,0 +1,7 @@
+---
+import {notes} from '../data/laboratory';
+---
+<div class="essay"><h3>Ideas en desarrollo.</h3>
+<p>¿Qué hace que una estrategia funcione cuando cambian las reglas? ¿Cómo se reconoce un patrón entre datos que a primera vista parecen desordenados?</p>
+<p>Quiero dedicar este espacio a preguntas que me surgen fuera de clase. Me interesa explorar cómo se cruzan la inteligencia artificial, las matemáticas y la optimización, y probar tecnologías cuando tenga un problema concreto entre manos.</p></div>
+{notes.map(note=><article><h3>{note.title}</h3>{note.paragraphs.map(p=><p>{p}</p>)}</article>)}

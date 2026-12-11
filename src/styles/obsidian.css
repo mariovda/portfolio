@@ -136,3 +136,10 @@ footer { border-top:1px solid var(--line); border-bottom:0; }
  .spot{min-width:30px;min-height:30px}.spot span{white-space:normal;min-width:7rem}
 }
 @media(prefers-reduced-motion:no-preference){main[inert] .atlas .identity,main[inert] .atlas .node{opacity:var(--arrival,1)}}
+.project-ledger{max-width:65rem;margin:2.5rem auto}
+.project-ledger article{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;padding:2rem 0;border-top:1px solid var(--line)}
+.project-ledger h3{font:400 clamp(1.7rem,3vw,2.9rem)/1.08 Georgia,serif;margin-top:.5rem}
+.project-ledger dl>div{margin-top:1em}.project-ledger img{max-width:100%;height:auto}
+#areas>p{max-width:65ch;margin:1rem 0 1.5rem}
+@media(min-width:701px){.laboratorio{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center}.laboratorio h2{grid-column:1/-1}.laboratorio .plate{grid-column:2;grid-row:2}.laboratorio .room-copy{grid-column:1;grid-row:2}}
+@media(max-width:700px){.project-ledger article{grid-template-columns:1fr;gap:1rem}}

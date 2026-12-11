@@ -1,8 +1,7 @@
 ---
 import {contact} from '../data/professional';
+const links = [[contact.cv,'Currículum en PDF'],[contact.github,'GitHub'],[contact.linkedin,'LinkedIn'],[contact.email && 'mailto:'+contact.email,'Correo electrónico']].filter(([url])=>url);
 ---
-<h3>Lo siguiente está por construir.</h3>
-<p>Estoy finalizando el Grado en Ingeniería Informática en Ciudad Real. Busco oportunidades para aplicar lo que aprendo a problemas reales, especialmente en computación en la nube, inteligencia artificial y desarrollo de soluciones tecnológicas.</p>
-<p>Estoy abierto a prácticas, nuevos proyectos y colaboraciones.</p>
-<nav aria-label="Canales profesionales"><a href={contact.github}>GitHub · mariovda29 ↗</a>{contact.cv&&<a download href={contact.cv}>Descargar CV</a>}{contact.email&&<a href={'mailto:'+contact.email}>Correo electrónico</a>}{contact.linkedin&&<a href={contact.linkedin}>LinkedIn</a>}</nav>
-<p class="meta">Ciudad Real, España</p>
+<p class="meta">{contact.location}</p><h3>Mi próximo paso.</h3>
+<p>Estoy finalizando Ingeniería Informática y busco oportunidades para trabajar en problemas reales. Me interesa especialmente el desarrollo de soluciones en la nube y la aplicación de inteligencia artificial.</p>
+{Boolean(links.length) && <nav aria-label="Canales profesionales">{links.map(([href,label])=><a href={href}>{label}</a>)}</nav>}

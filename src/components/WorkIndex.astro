@@ -1,9 +1,10 @@
 ---
 import {projects} from '../data/professional';
 ---
-<nav class="work-index" aria-label="Índice de proyectos">{projects.map((p,i)=><a href={'#'+p.id}>0{i+1} / {p.title} ↘</a>)}</nav>
-<div class="dossiers">{projects.map(p=><article id={p.id} tabindex="-1">
-<p class="meta">{p.context}</p><h3>{p.title}</h3>
-<dl>{[['Problema',p.problem],['Solución',p.solution],['Arquitectura',p.architecture],['Contribución',p.contribution],['Dificultades',p.difficulties],['Resultados',p.results],['Tecnologías utilizadas',p.technologies.join(' · ')],['Documentación',p.evidence]].map(([k,v])=>v&&<div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-{p.repository&&<a href={p.repository}>Repositorio</a>}{p.demo&&<a href={p.demo}>Demostración</a>}
+<div class="project-ledger">{projects.map(p=><article id={p.id}>
+  <header><p class="meta">{p.context}</p><h3>{p.title}</h3></header>
+  <div><p>{p.technologies.join(' · ')}</p>{p.description && <p>{p.description}</p>}
+  <dl>{[['Problema',p.problem],['Solución',p.solution],['Arquitectura',p.architecture],['Contribución personal',p.contribution],['Resultados',p.results],['Documentación',p.evidence]].map(([label,value])=>value&&<div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  {[...(p.screenshots??[]),...(p.diagrams??[])].map(image=><img src={image.src} alt={image.alt} loading="lazy"/>)}
+  {p.repository&&<a href={p.repository}>Repositorio</a>} {p.demo&&<a href={p.demo}>Demostración</a>}</div>
 </article>)}</div>

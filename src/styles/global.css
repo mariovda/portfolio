@@ -37,3 +37,4 @@ button { cursor: pointer; }
 body:has(#intro:not([hidden])):not(:has(:target)) { overflow:hidden; }
 #intro { z-index:2; }
 html:not(.film-ready) body:has(main :target) #intro { display:none; }
+@media(min-aspect-ratio:1/1){.screen{right:12%}#film-title{font-size:clamp(3.2rem,6.6vw,7.3rem)}}

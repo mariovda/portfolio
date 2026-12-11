@@ -1,0 +1,20 @@
+---
+const areas = [
+  ['Programación','Python, Java, C, C++, C# y VB.NET'],
+  ['Desarrollo web','HTML, CSS, JavaScript y Astro'],
+  ['Computación en la nube','Microsoft Azure'],
+  ['Bases de datos','SQL, MySQL, Oracle y modelado relacional'],
+  ['Inteligencia artificial','Machine Learning'],
+  ['Sistemas distribuidos','Kafka, ZeroC Ice y Docker'],
+  ['Desarrollo de aplicaciones','.NET, WPF, XAML y Windows Forms'],
+  ['Ingeniería del software','UML, Visual Paradigm, Git, GitHub, Maven, JUnit y JaCoCo'],
+  ['Ciberseguridad','Fundamentos de Ethical Hacking'],
+];
+---
+<div class="education-sheet">
+ <article id="trayectoria"><p class="meta">Trayectoria académica</p><h3>Grado en Ingeniería Informática</h3><p>Universidad de Castilla-La Mancha · Escuela Superior de Informática de Ciudad Real.</p><p>Cuarto curso de la modalidad bilingüe, con intensificación en Tecnologías de la Información. Finalización prevista en 2027.</p></article>
+ <article id="erasmus"><p class="meta">2025 / 2026</p><h3>Erasmus en Padova</h3><ul>{['Machine Learning','Game Theory','Ethical Hacking','Start-ups','Web Information Management'].map(s=><li lang="en">{s}</li>)}</ul><a href="#juego">Explorar teoría de juegos ↗</a></article>
+ <article><p class="meta">En preparación</p><h3>Microsoft Azure AZ-104</h3><p>Preparación del examen para Azure Administrator Associate.</p><a href="#contacto">Objetivos profesionales ↗</a></article>
+ <article><h3>Idiomas</h3><dl class="languages">{[['Español','Nativo'],['Inglés','B1 acreditado por Cambridge'],['Italiano','A2'],['Francés','Básico']].map(([l,v])=><div><dt>{l}</dt><dd>{v}</dd></div>)}</dl></article>
+</div>
+<div id="areas"><h3>Áreas de conocimiento académico</h3><dl class="catalog">{areas.map(([k,v])=><div><dt>{k}</dt><dd>{v}{k==='Inteligencia artificial'&& <a href="#ia">Línea de IA en el laboratorio ↗</a>}{k==='Sistemas distribuidos'&& <a href="#calculadora">Aplicación en la calculadora ↗</a>}{k==='Desarrollo web'&& <a href="#portfolio">Aplicación en Inside My Mind ↗</a>}</dd></div>)}</dl></div>

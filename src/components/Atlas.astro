@@ -2,10 +2,10 @@
 import { asset, spaces } from '../data/spaces';
 const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441 Q683 383 766 220','M548 464 Q686 446 855 440','M526 487 Q630 594 741 626'];
 ---
-<header class="bar"><a class="brand" href="#inicio" lang="en">Inside my mind<span>.</span></a><span class="meta">Portfolio personal</span></header>
+<header class="bar"><a class="brand" href="#inicio" lang="en">Inside my mind<span>.</span></a></header>
 <section class="atlas" id="inicio" aria-labelledby="name">
   <div class="identity">
-    <img class="portrait" src={asset('images/spaces/mario.webp')} style={'--silhouette:url('+asset('images/spaces/portrait-mask.svg')+')'} width="750" height="750" alt="Mario Úbeda" />
+    <img class="portrait" src={asset('images/spaces/mario.webp')} width="750" height="750" alt="Mario Úbeda" />
     <div><h1 id="name">Mario <em>Úbeda.</em></h1><p class="lead">Ingeniería Informática · UCLM<br/>Tecnologías de la Información</p></div>
   </div>
   <nav class="map" aria-label="Explorar los cinco espacios">
@@ -16,11 +16,12 @@ const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441
       <span class="map-label"><small>{s.number}</small>{s.name}<i aria-hidden="true">↘</i></span>
     </a>)}
   </nav>
+  <a class="scroll-cue" href="#sobre-mi">Recorrer los espacios ↓</a>
 </section>
 <style>
 .atlas{position:relative;width:min(94%,85rem);margin:auto;height:clamp(38rem,83vh,49rem);isolation:isolate}
 .identity{position:absolute;z-index:1;left:34%;top:14%;width:32%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;gap:0;pointer-events:none}
-.identity .portrait{width:85%;max-width:18rem;mask:var(--silhouette) center/contain no-repeat}
+.identity .portrait{width:85%;max-width:18rem;height:auto}
 .identity h1{font-size:clamp(3.2rem,5.6vw,5.8rem);margin:-.22em 0 .1em;position:relative;line-height:1;letter-spacing:-.08em}
 .identity .lead{font-size:.92rem;line-height:1.55}
 .map{position:absolute;inset:0;width:100%;margin:0;padding:0;display:block}
@@ -36,6 +37,18 @@ const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441
 .map:has(.node-0:is(:hover,:focus-visible)) .route-0,.map:has(.node-1:is(:hover,:focus-visible)) .route-1,.map:has(.node-2:is(:hover,:focus-visible)) .route-2,.map:has(.node-3:is(:hover,:focus-visible)) .route-3,.map:has(.node-4:is(:hover,:focus-visible)) .route-4{stroke:var(--rose);stroke-opacity:1;stroke-width:1.6}
 @media(prefers-reduced-motion:no-preference){.node img{transition:transform .24s ease}.node:is(:hover,:focus-visible) img{transform:translateY(-3px) scale(1.025)}}
 @media(max-width:700px){.atlas{height:auto;width:88%}.identity{position:relative;left:auto;top:auto;width:100%;display:grid;grid-template-columns:37% 1fr;gap:1rem;text-align:left;padding-block:2rem 1rem}.identity .portrait{width:100%}.identity h1{font-size:clamp(2.4rem,9vw,4rem)}.identity .lead{font-size:.8rem}.map{position:relative;padding-block:.5rem 2rem;display:flow-root}.map svg{display:none}.map .node{position:relative;inset:auto;width:57%;margin-block:0}.map .node:nth-of-type(even){margin-inline-start:auto}.map .node+.node{margin-top:-1.3rem}.map .node img{height:auto;width:100%}.map .node::after{content:'';position:absolute;top:100%;height:1.5rem;width:35%;border-left:1px solid var(--carmine);border-bottom:1px solid var(--carmine);left:50%;pointer-events:none}.map .node:nth-of-type(even)::after{left:15%;border-left:0;border-right:1px solid var(--carmine)}.map .node:last-child::after{display:none}}
+@media(min-width:701px){
+ .atlas{height:clamp(39rem,calc(100svh - 5rem),55rem)}
+ .identity{left:36%;width:28%;top:12%}.identity .portrait{width:75%;max-width:14rem}
+ .identity h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,4.7vw,5rem);margin:.14em 0;letter-spacing:-.07em}
+ .node-0{width:32%;left:0;top:3%}.node-1{width:32%;left:3%;top:48%}
+ .node-2{width:29%;right:3%;top:0}.node-3{width:28%;right:0;top:32%}.node-4{width:30%;right:6%;top:65%}
+ .map .node img{height:clamp(7.5rem,19vh,12.5rem)}.map .node-0 img,.map .node-1 img{height:clamp(10rem,26vh,17rem)}
+ .scroll-cue{position:absolute;bottom:.6rem;left:40%}
+}
+.scroll-cue{display:block;width:fit-content;margin:0 auto 1rem;color:var(--muted);font-size:.8rem;padding:.65rem}
+.map:has(.node:is(:hover,:focus-visible)) .node:not(:is(:hover,:focus-visible)){opacity:.85}
+@media(prefers-reduced-motion:no-preference){.node{transition:opacity .2s}.node:is(:hover,:focus-visible) img{transform:scale(1.03)}}
 </style><script>
   const map = document.querySelector<HTMLElement>('.map')!;
   const portrait = document.querySelector<HTMLImageElement>('.portrait')!;
@@ -45,18 +58,26 @@ const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441
     const bounds = map.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const face = portrait.getBoundingClientRect();
-    const x = (face.left + face.width / 2 - bounds.left) * 1000 / bounds.width;
+
     const y = (face.top + face.height * .84 - bounds.top) * 700 / bounds.height;
     links.forEach((link, index) => {
       const room = link.getBoundingClientRect();
       const left = room.left < face.left;
+      const x = ((left ? face.left : face.right) - bounds.left) * 1000 / bounds.width;
       const endX = (room.left + room.width * (left ? .95 : .05) - bounds.left) * 1000 / bounds.width;
       const endY = (link.querySelector('.map-label')!.getBoundingClientRect().top - bounds.top) * 700 / bounds.height;
-      routes[index].setAttribute('d', `M${x} ${y} C${(x+endX)/2} ${y},${(x+endX)/2} ${endY},${endX} ${endY}`);
+      const title = document.querySelector('#name')!.getBoundingClientRect();
+      const clearance = ((left ? title.left - 10 : title.right + 10) - bounds.left) * 1000 / bounds.width;
+      routes[index].setAttribute('d', `M${x} ${y} H${clearance} C${(clearance+endX)/2} ${y},${(clearance+endX)/2} ${endY},${endX} ${endY}`);
     });
   }
   const observer = new ResizeObserver(connect);
   [map, portrait, ...links].forEach(element => observer.observe(element));
+  for (const link of links) {
+    const prepare = () => { const image = document.querySelector<HTMLImageElement>(link.hash+' .scene'); if (image) image.loading='eager'; };
+    link.addEventListener('pointerenter',prepare,{once:true});
+    link.addEventListener('focus',prepare,{once:true});
+  }
   links.forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0 ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -64,8 +85,9 @@ const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441
     if (!scene) return;
     // Keep fragment navigation native. Dissolve the model into its own full-size interior.
     scene.animate([{opacity:.48,transform:'scale(.978)'},{opacity:1,transform:'scale(1)'}],
-      {duration:420,easing:'ease-out'});
+      {duration:780,easing:'ease-out'});
     const model = link.querySelector('img')!;
+    const origin = model.getBoundingClientRect();
     const ghost = model.cloneNode() as HTMLImageElement;
     ghost.alt = '';
     ghost.removeAttribute('srcset');
@@ -76,8 +98,21 @@ const paths = ['M485 445 Q352 447 226 289','M456 474 Q325 459 182 572','M538 441
     Object.assign(ghost.style,{position:'absolute',pointerEvents:'none',objectFit:'contain',
       top:rect.top-parent.top+'px',left:rect.left-parent.left+'px',width:rect.width+'px',height:rect.height+'px'});
     section.append(ghost);
-    const dissolve = ghost.animate([{opacity:.85,transform:'scale(.87)'},{opacity:0,transform:'scale(1.02)'}],
-      {duration:420,easing:'ease-out',fill:'forwards'});
-    dissolve.finished.finally(()=>ghost.remove());
+    ghost.style.opacity='0';
+    requestAnimationFrame(() => {
+      const target = scene.getBoundingClientRect();
+      const imageRatio = model.naturalWidth / model.naturalHeight;
+      if (!Number.isFinite(imageRatio) || !target.width || !target.height) { ghost.remove(); return; }
+      const sourceWidth = Math.min(origin.width, origin.height * imageRatio);
+      const targetWidth = Math.min(target.width, target.height * imageRatio);
+      const scale = sourceWidth / targetWidth;
+      const dx = origin.left + origin.width / 2 - target.left - target.width / 2;
+      const dy = origin.top + origin.height / 2 - target.top - target.height / 2;
+      const dissolve = ghost.animate([
+        { opacity: .9, transform: 'translate('+dx+'px,'+dy+'px) scale('+scale+')' },
+        { opacity: 0, transform: 'translate(0,0) scale(1)' }
+      ], {duration:780,easing:'cubic-bezier(.22,.7,.25,1)',fill:'forwards'});
+      dissolve.finished.finally(()=>ghost.remove());
+    });
   }));
 </script>

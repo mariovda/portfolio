@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Intro from '../components/Intro.astro';
 import Atlas from '../components/Atlas.astro';
-import Fractal from '../components/Fractal.astro';
+import Bench from '../components/Bench.astro';
+import Personal from '../components/Personal.astro';
+import Education from '../components/Education.astro';
 import WorkIndex from '../components/WorkIndex.astro';
 import Contact from '../components/Contact.astro';
 import Room from '../components/Room.astro';
@@ -12,10 +14,10 @@ import '../styles/obsidian.css';
   <main id="contenido" tabindex="-1">
     <Atlas />
     <nav class="section-nav" aria-label="Accesos del recorrido"><a href="#inicio">↑ Plano</a><a href="#formacion">Formación</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
-    <Room index={0}><p class="personal-note">Música, ajedrez y una ventana a Padova.</p><p>El tocadiscos recoge mi interés por la música. En el tablero, la estrategia se cruza con otra de mis inquietudes, el razonamiento lógico. Los cuadros evocan mi estancia Erasmus en Padova.</p><p>El escritorio reúne lo que estudio hoy: informática, matemáticas y computación en la nube.</p></Room>
-    <Room index={1}><dl class="academic"><div><dt>Universidad</dt><dd>Ingeniería Informática<small>Universidad de Castilla-La Mancha · Cuarto curso · Tecnologías de la Información</small></dd></div><div><dt>Internacional</dt><dd>Erasmus en Padova<small>Italia</small></dd></div><div><dt>En preparación</dt><dd>Microsoft Azure AZ-104<small>Formación técnica en administración de Azure</small></dd></div><div><dt>Idiomas</dt><dd>Perfil lingüístico pendiente de confirmar</dd></div></dl></Room>
+    <Room index={0}><Personal /></Room>
+    <Room index={1}><Education /></Room>
     <Room index={2}><WorkIndex /></Room>
-    <Room index={3}><p class="meta">Experimento del portfolio</p><Fractal /></Room>
+    <Room index={3}><Bench /></Room>
     <Room index={4}><Contact /></Room>
     <footer><span>Mario Úbeda</span><button id="replay" hidden>↶ Repetir introducción</button></footer>
   </main><Intro />

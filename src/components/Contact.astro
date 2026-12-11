@@ -1,11 +1,8 @@
 ---
 import {contact} from '../data/professional';
 ---
-<h3>Prácticas y colaboraciones</h3>
-{Object.values(contact).some(Boolean) ? <nav aria-label="Contacto profesional">
-{contact.cv && <a href={contact.cv} download>Descargar CV</a>}
-{contact.github && <a href={contact.github}>GitHub</a>}
-{contact.email && <a href={'mailto:'+contact.email}>Correo electrónico</a>}
-{contact.linkedin && <a href={contact.linkedin}>LinkedIn</a>}
-</nav> : <p>El CV y las vías de contacto están pendientes de confirmación.</p>}
-<a class="text-link" href="#inicio">Volver a los espacios ↑</a>
+<h3>Lo siguiente está por construir.</h3>
+<p>Estoy finalizando el Grado en Ingeniería Informática en Ciudad Real. Busco oportunidades para aplicar lo que aprendo a problemas reales, especialmente en computación en la nube, inteligencia artificial y desarrollo de soluciones tecnológicas.</p>
+<p>Estoy abierto a prácticas, nuevos proyectos y colaboraciones.</p>
+<nav aria-label="Canales profesionales"><a href={contact.github}>GitHub · mariovda29 ↗</a>{contact.cv&&<a download href={contact.cv}>Descargar CV</a>}{contact.email&&<a href={'mailto:'+contact.email}>Correo electrónico</a>}{contact.linkedin&&<a href={contact.linkedin}>LinkedIn</a>}</nav>
+<p class="meta">Ciudad Real, España</p>

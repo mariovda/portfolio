@@ -1,0 +1,43 @@
+---
+import Fractal from './Fractal.astro';
+const strategies=[['cooperate','Cooperar siempre'],['defect','Traicionar siempre'],['mirror','Tit for Tat'],['random','Aleatoria']];
+---
+<p class="meta">Mesa de experimentación</p><h3>Matemáticas en práctica</h3>
+<p>Experimentos desarrollados para este portfolio con asistencia de Codex. Elige un instrumento para probar sus reglas.</p>
+<details id="fractal"><summary>01 / Geometría recursiva</summary><Fractal /></details>
+<details id="juego"><summary>02 / Dilema del prisionero iterado</summary>
+<p>Ambos jugadores eligen a la vez. Tit for Tat empieza cooperando y después imita la última decisión del rival. Cooperar siempre y traicionar siempre mantienen su elección. La estrategia aleatoria elige ambas opciones con igual probabilidad en cada ronda.</p>
+<table><caption>Recompensas (A, B)</caption><thead><tr><th>A frente a B</th><th>B coopera</th><th>B traiciona</th></tr></thead><tbody><tr><th>A coopera</th><td>3, 3</td><td>0, 5</td></tr><tr><th>A traiciona</th><td>5, 0</td><td>1, 1</td></tr></tbody></table>
+<form id="game-form">{['A','B'].map((player,i)=><label>Jugador {player}<select name={player}>{strategies.map(([v,n])=><option value={v} selected={v===(i?'defect':'mirror')}>{n}</option>)}</select></label>)}<label>Rondas (1–100)<input name="rounds" type="number" min="1" max="100" step="1" value="10" required/></label><button>Simular</button></form>
+<p id="score" role="status"></p><div class="rounds" id="rounds"></div></details>
+<details id="grafos"><summary>03 / Recorridos de un grafo</summary>
+<p>Construye un grafo sin dirección. BFS visita por niveles y DFS profundiza antes de retroceder. Los vecinos se consideran en orden alfabético. Solo se recorren los nodos alcanzables desde el inicio.</p>
+<div id="graph-tools"><svg id="graph" viewBox="0 0 360 260" role="img" aria-label="Grafo editable"></svg>
+<button type="button" data-action="node">Añadir nodo</button><button type="button" data-action="reset">Restablecer grafo</button>
+<fieldset><legend>Conexiones</legend><label>Extremo 1<select id="from"></select></label><label>Extremo 2<select id="to"></select></label><button type="button" data-action="edge">Añadir o quitar conexión</button></fieldset>
+<fieldset><legend>Exploración</legend><label>Nodo inicial<select id="start"></select></label><button type="button" data-action="BFS">Ejecutar BFS</button><button type="button" data-action="DFS">Ejecutar DFS</button><button type="button" data-action="step" disabled>Siguiente visita</button></fieldset>
+<p id="walk" role="status"></p></div></details>
+<p id="ia"><strong>Línea de interés · IA</strong><br/>Machine Learning forma parte de mi formación en Padova. Los experimentos de inteligencia artificial quedan para una siguiente etapa del laboratorio.</p>
+<script>
+  const panels = Array.from(document.querySelectorAll<HTMLDetailsElement>('.laboratorio details'));
+  function openDestination() {
+    const panel = panels.find(p => '#'+p.id === location.hash);
+    if (panel) panel.open = true;
+  }
+  panels.forEach(panel => {
+    panel.addEventListener('toggle', async () => {
+      if (!panel.open || panel.dataset.loaded) return;
+      panel.dataset.loaded='true';
+      if(panel.id==='juego') (await import('../scripts/game')).mountGame();
+      if(panel.id==='grafos') (await import('../scripts/graph')).mountGraph();
+      if(panel.id==='fractal') (await import('../scripts/fractal')).mountFractal();
+    });
+  });
+  document.addEventListener('click',event=>{
+    const link=event.target instanceof Element && event.target.closest('a');
+    const panel=link && panels.find(p=>'#'+p.id===link.hash);
+    if(panel) panel.open=true;
+  });
+  window.addEventListener('hashchange',openDestination);
+  openDestination();
+</script>

@@ -8,29 +8,5 @@
   <input id="depth" type="range" min="0" max="6" value="0" step="1" disabled/>
   <output for="depth" aria-live="polite">0 iteraciones · 1 triángulo · 100 % del área inicial</output>
 </div>
-<script>
-  const control = document.querySelector<HTMLInputElement>('#depth')!;
-  const drawing = document.querySelector('#gasket path')!;
-  const result = document.querySelector<HTMLOutputElement>('.experiment output')!;
-  const format = new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
-  function render() {
-    const n = control.valueAsNumber;
-    const paths: string[] = [];
-    function subdivide(x:number,y:number,width:number,height:number,level:number) {
-      if (!level) {
-        paths.push(`M${x} ${y}l${-width/2} ${height}h${width}Z`);
-        return;
-      }
-      subdivide(x,y,width/2,height/2,level-1);
-      subdivide(x-width/4,y+height/2,width/2,height/2,level-1);
-      subdivide(x+width/4,y+height/2,width/2,height/2,level-1);
-    }
-    subdivide(160,4,312,270,n);
-    drawing.setAttribute('d',paths.join(''));
-    result.value = `${n} ${n===1?'iteración':'iteraciones'} · ${3**n} ${n?'triángulos':'triángulo'} · ${format.format(100*(3/4)**n)} % del área inicial`;
-  }
-  control.disabled=false;
-  control.addEventListener('input',render);
-  render();
-</script>
+
 <style>.experiment{border-top:1px solid var(--mineral);padding-top:1rem}.experiment svg{display:block;width:min(85%,17rem);margin:1.2rem auto;color:#d9949c}.experiment input{display:block;width:100%;min-height:44px;accent-color:var(--rose)}output{font: .85rem/1.6 Consolas,monospace;color:var(--ivory)}</style>

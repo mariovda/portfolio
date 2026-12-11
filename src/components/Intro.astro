@@ -1,75 +1,95 @@
 ---
-const portrait = import.meta.env.BASE_URL + 'images/intro/01-intacta.webp';
+const base = import.meta.env.BASE_URL;
 ---
-<section id="intro" hidden aria-labelledby="film-title">
-  <div class="world" aria-hidden="true">
-    <div class="portrait">
-      <img class="face" src={portrait} width="632" height="742" alt="" fetchpriority="high" />
-      <div class="lid"><img class="cap" src={portrait} width="632" height="742" alt="" /></div>
-    </div>
+<section id="intro" aria-labelledby="film-title">
+  <div class="screen" aria-hidden="true">
+    <video id="film" width="768" height="928" preload="auto" muted playsinline
+      disablepictureinpicture poster={base + 'videos/intro-poster.webp'} src={base + 'videos/intro.mp4'}></video>
   </div>
-  <header><span>Mario Úbeda</span><button id="skip">Omitir intro ↗</button></header>
-  <div class="credits"><p class="label">Portfolio personal</p><h2 id="film-title" lang="en">Inside<br/><em>my mind.</em></h2>
-  <button id="enter">Entrar <span aria-hidden="true">→</span></button></div>
+  <header class="mast"><span>Mario Úbeda</span><a id="skip" href="#contenido">Omitir intro <span aria-hidden="true">↗</span></a></header>
+  <div class="billing">
+    <p class="eyebrow">Portfolio personal</p>
+    <h2 id="film-title" lang="en">Inside<br />my mind<span>.</span></h2>
+    <a id="enter" href="#contenido"><span class="play" aria-hidden="true">▶</span> Entrar</a>
+  </div>
+  <p id="film-status" role="status"></p>
 </section>
 <script>
   const intro = document.querySelector<HTMLElement>('#intro')!;
-  const main = document.querySelector<HTMLElement>('main')!;
-  const portrait = intro.querySelector<HTMLElement>('.portrait')!;
-  const world = intro.querySelector<HTMLElement>('.world')!;
-  const cap = intro.querySelector<HTMLElement>('.lid')!;
-  const credits = intro.querySelector<HTMLElement>('.credits')!;
-  const enter = document.querySelector<HTMLButtonElement>('#enter')!;
-  const skip = document.querySelector<HTMLButtonElement>('#skip')!;
+  const film = document.querySelector<HTMLVideoElement>('#film')!;
+  const main = document.querySelector<HTMLElement>('#contenido')!;
+  const enter = document.querySelector<HTMLAnchorElement>('#enter')!;
   const replay = document.querySelector<HTMLButtonElement>('#replay')!;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const status = document.querySelector<HTMLElement>('#film-status')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
-  function show() {
-    intro.hidden = false;
-    main.inert = true;
-    world.removeAttribute('style');
-    cap.removeAttribute('style');
-    credits.removeAttribute('style');
-    enter.disabled = false;
-  }
+  let playing = false;
+
   function finish() {
+    playing = false;
     cancelAnimationFrame(frame);
+    film.pause();
     intro.hidden = true;
     main.inert = false;
-    main.focus();
+    status.textContent = '';
+    main.focus({ preventScroll: true });
   }
-  function play() {
-    if (motion.matches) return finish();
-    enter.disabled = true;
-    skip.focus();
-    const box = portrait.getBoundingClientRect();
-    const x = box.x + box.width * .51;
-    const y = box.y + box.height * .265;
-    const start = performance.now();
-    function draw(now: number) {
-      const t = Math.min(1, (now-start)/3200);
-      const lift = t*t*(3-2*t);
-      const zoom = Math.exp(4.5*t*t);
-      const cx = x + (innerWidth/2-x)*lift;
-      const cy = y + (innerHeight/2-y)*lift;
-      world.style.transformOrigin = x + 'px ' + y + 'px';
-      world.style.transform = 'translate('+ (cx-x)+'px,'+(cy-y)+'px) scale('+zoom+')';
-      cap.style.setProperty("--lift", String(lift));
-      cap.style.transform = 'perspective(700px) translate('+(-7*lift)+'%,'+(-20*lift)+'%) rotate('+(-12*lift)+'deg) rotateX('+(22*lift)+'deg)';
-      const rx = Math.max(.01, box.width*.17*lift*zoom);
-      const openingY = cy + box.height * .027 * (1-lift) * zoom;
-      const ry = Math.max(.01, box.height*.047*lift*zoom);
-      intro.style.maskImage = 'radial-gradient(ellipse '+rx+'px '+ry+'px at '+cx+'px '+openingY+'px,transparent 96%,black 100%)';
-      credits.style.opacity = String(Math.max(0,1-t*4));
-      if(t<1 && !motion.matches) frame=requestAnimationFrame(draw);
-      else finish();
+
+  function show() {
+    film.currentTime = 0;
+    intro.style.removeProperty('--studio');
+    enter.inert = false;
+    intro.hidden = false;
+    main.inert = true;
+    intro.classList.remove('playing');
+    intro.style.opacity = '1';
+    enter.focus({ preventScroll: true });
+  }
+
+  function sync() {
+    if (!playing) return;
+    // The stone rim reaches the camera around 4.6 seconds in this cut.
+    const blend = Math.min(1, Math.max(0, (film.currentTime - 4.62) / 0.53));
+    const darkness = Math.min(1, Math.max(0, (film.currentTime - 3.85) / 1.05));
+    intro.style.setProperty('--studio', 'rgb(' + [36, 33, 30].map(channel => Math.round(channel * (1 - darkness))).join(' ') + ')');
+    intro.style.opacity = String(1 - blend * blend * (3 - 2 * blend));
+    frame = requestAnimationFrame(sync);
+  }
+
+  enter.addEventListener('click', async event => {
+    event.preventDefault();
+    if (playing) return;
+    if (reduced.matches || film.error) return finish();
+    playing = true;
+    if (film.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) status.textContent = 'Cargando el plano…';
+    try {
+      await film.play();
+      if (!playing) return;
+      status.textContent = '';
+      intro.classList.add('playing');
+      document.querySelector<HTMLAnchorElement>('#skip')!.focus({ preventScroll: true });
+      enter.inert = true;
+      sync();
+    } catch {
+      if (playing) finish();
     }
-    frame=requestAnimationFrame(draw);
+  });
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('#skip,.skip-link')) {
+    link.addEventListener('click', event => { event.preventDefault(); finish(); });
   }
-  enter.onclick=play;
-  skip.onclick=finish;
-  document.querySelector<HTMLAnchorElement>('.skip-link')!.onclick=finish;
-  replay.hidden=false;
-  replay.onclick=()=>{intro.style.maskImage='none';show();enter.focus();};
-  if(location.hash!=='#contenido') show();
+  film.addEventListener('ended', finish);
+  film.addEventListener('error', () => { if (playing) finish(); });
+  reduced.addEventListener('change', () => { if (playing && reduced.matches) finish(); });
+  // Once decoded, the stationary frame and playback share the same video surface.
+  const useDecodedFrame = () => film.removeAttribute('poster');
+  if (film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) useDecodedFrame();
+  else film.addEventListener('loadeddata', useDecodedFrame, { once: true });
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    if (location.hash === '#contenido') history.replaceState(null, '', location.pathname + location.search);
+    show();
+  });
+  if (location.hash === '#contenido') finish();
+  else main.inert = true;
 </script>

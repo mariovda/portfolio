@@ -1,0 +1,168 @@
+---
+import ParametricPlate from './ParametricPlate.astro';
+
+const profileNotes = [
+  { term: 'Formación', detail: 'Tecnologías de la Información' },
+  { term: 'Erasmus', detail: 'Padova, Italia' },
+  { term: 'Microsoft Azure', detail: 'AZ-104 en preparación' },
+];
+---
+
+<section class="hero frame" id="perfil" aria-labelledby="nombre" tabindex="-1">
+  <div class="composition">
+    <div class="introduction">
+      <p class="annotation discipline"><span aria-hidden="true"></span> Ingeniería Informática · UCLM</p>
+      <h1 id="nombre">Mario <em>Úbeda</em></h1>
+      <p class="summary">
+        Estudio cuarto curso de Ingeniería Informática. Me interesan la inteligencia
+        artificial, las matemáticas y la computación en la nube, así como la lógica
+        y la estrategia.
+      </p>
+      <a class="project-link" href="#proyectos">
+        Ver proyectos
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+          <path d="M10 3v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.35" />
+        </svg>
+      </a>
+    </div>
+
+    <ParametricPlate />
+  </div>
+
+  <dl class="profile-notes">
+    {
+      profileNotes.map(({ term, detail }) => (
+        <div>
+          <dt class="annotation">{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .composition {
+    display: grid;
+    grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5.5vw, 5.25rem);
+    align-items: center;
+    padding-block: clamp(2.75rem, 5.15vw, 5.25rem) clamp(2.25rem, 4.5vw, 4.25rem);
+  }
+
+  .discipline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--carmine);
+    font-weight: 700;
+  }
+
+  .discipline span {
+    inline-size: 1.5rem;
+    block-size: 1px;
+    flex: none;
+    background: currentColor;
+  }
+
+  h1 {
+    margin: 1.2rem 0 1.55rem -0.06em;
+    font: 400 clamp(4.65rem, 10.1vw, 9.5rem)/0.82 var(--font-display);
+    letter-spacing: -0.087em;
+    overflow-wrap: anywhere;
+  }
+
+  h1 em {
+    display: block;
+    margin-block-start: 0.135em;
+    margin-inline-start: 0.21em;
+    color: var(--carmine);
+    font-weight: inherit;
+  }
+
+  .summary {
+    max-inline-size: 37ch;
+    color: var(--muted-ink);
+    font-size: clamp(1rem, 1.34vw, 1.125rem);
+  }
+
+  .project-link {
+    display: inline-flex;
+    min-block-size: 3rem;
+    align-items: center;
+    gap: 1.4rem;
+    margin-block-start: 1.6rem;
+    padding: 0.6rem 0.9rem 0.6rem 1.05rem;
+    border: 1px solid var(--ink);
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .project-link:hover {
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .project-link:focus-visible {
+    outline-color: var(--carmine);
+  }
+
+  .profile-notes {
+    display: grid;
+    grid-template-columns: 1.2fr 0.92fr 1fr;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .profile-notes div {
+    padding-block: 1.05rem 1.25rem;
+  }
+
+  .profile-notes div + div {
+    padding-inline-start: 1.25rem;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  dt {
+    color: var(--muted-ink);
+  }
+
+  dd {
+    margin-block-start: 0.15rem;
+    font-size: 0.925rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 49rem) {
+    .composition {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h1 {
+      font-size: clamp(4.5rem, 15vw, 7.5rem);
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .profile-notes {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 0.55rem 0.9rem;
+    }
+
+    .profile-notes div,
+    .profile-notes div + div {
+      display: grid;
+      grid-template-columns: minmax(0, 7.75rem) minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 0.75rem;
+      padding: 0.35rem 0;
+      border: 0;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+</style>

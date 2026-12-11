@@ -1,0 +1,89 @@
+---
+const links = [
+  { href: '#perfil', label: 'Perfil' },
+  { href: '#proyectos', label: 'Proyectos' },
+];
+---
+
+<header class="site-header frame">
+  <a class="wordmark" href="#perfil" aria-label="Mario Úbeda, inicio">
+    <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+      <path d="M17 1.5 32.5 17 17 32.5 1.5 17Z" fill="none" stroke="currentColor" />
+      <path d="M10 22V12l7 6.5 7-6.5v10" fill="none" stroke="currentColor" stroke-width="1.25" />
+    </svg>
+    <span>Mario Úbeda</span>
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul>
+      {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    min-block-size: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    font: 1.125rem/1.2 var(--font-display);
+  }
+
+  .wordmark svg {
+    flex: none;
+    color: var(--carmine);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--carmine);
+    text-decoration: underline;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: clamp(0.75rem, 3.5vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 27rem) {
+    .site-header {
+      min-block-size: 4rem;
+    }
+
+    .wordmark {
+      gap: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .wordmark svg {
+      inline-size: 1.625rem;
+      block-size: 1.625rem;
+    }
+  }
+</style>

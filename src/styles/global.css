@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --parchment: #e7dfcb;
+  --paper: #f0eadc;
+  --ink: #272e46;
+  --carmine: #923c46;
+  --steel: #667785;
+  --muted-ink: #4a5663;
+  --light-ink: #d2ccbf;
+  --rule: rgb(39 46 70 / 26%);
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+  --font-note: Consolas, 'Liberation Mono', monospace;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --measure: 76rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-inline-size: 0;
+  scroll-padding-block-start: 1.25rem;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.6 var(--font-body);
+}
+
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.26em;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.frame {
+  inline-size: min(calc(100% - var(--gutter) * 2), var(--measure));
+  margin-inline: auto;
+}
+
+.annotation {
+  font: 0.75rem/1.45 var(--font-note);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.75rem;
+  inset-inline-start: var(--gutter);
+  padding: 0.625rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

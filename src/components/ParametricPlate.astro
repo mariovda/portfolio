@@ -1,0 +1,151 @@
+---
+const pointCount = 240;
+const curveCount = 19;
+const tau = 2 * Math.PI;
+
+const curves = Array.from({ length: curveCount }, (_, band) => {
+  const offset = (band - (curveCount - 1) / 2) * 2.8;
+  const points = Array.from({ length: pointCount }, (_, index) => {
+    const t = (index / pointCount) * tau;
+    const wave = 60 * Math.cos(3 * t);
+    const radius = 111 + wave + offset * Math.cos(3 * t + 0.72);
+    const angle = 2 * t - Math.PI / 2 + offset * 0.004 * Math.sin(3 * t);
+    const x = 250 + radius * Math.cos(angle);
+    const y = 206 + radius * Math.sin(angle) * 0.96;
+
+    return `${x.toFixed(1)} ${y.toFixed(1)}`;
+  });
+
+  return `M${points.join(' ')}Z`;
+});
+---
+
+<figure class="plate">
+  <div class="drawing">
+    <svg
+      viewBox="0 0 500 412"
+      width="500"
+      height="412"
+      role="img"
+      aria-labelledby="plate-title"
+      aria-describedby="plate-description"
+    >
+      <title id="plate-title">Trama de curvas paramétricas</title>
+      <desc id="plate-description">
+        Diecinueve curvas cerradas se entrecruzan en tres lóbulos sobre una
+        retícula cartesiana. La curva central está trazada en carmín.
+      </desc>
+      <defs>
+        <pattern id="plate-grid" width="20" height="20" x="10" y="6" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".75" />
+        </pattern>
+      </defs>
+
+      <rect x="15" y="15" width="470" height="382" fill="url(#plate-grid)" />
+      <g fill="none" stroke="currentColor" stroke-width=".7">
+        <path d="M15 30V15h15m440 0h15v15m0 352v15h-15m-440 0H15v-15" />
+        <path d="M250 21v370M21 206h458" opacity=".45" />
+        <circle cx="250" cy="206" r="118" stroke-dasharray="2 5" opacity=".55" />
+        <circle cx="250" cy="206" r="175" stroke-dasharray="2 5" opacity=".55" />
+      </g>
+
+      <g class="curves" fill="none" stroke-width=".83">
+        {curves.map((d) => <path d={d} />)}
+        <path class="tracer" d={curves[Math.floor(curveCount / 2)]} />
+      </g>
+
+      <g class="chart-labels" fill="currentColor" aria-hidden="true">
+        <text x="461" y="196">x</text>
+        <text x="261" y="36">y</text>
+        <text x="259" y="221">O</text>
+      </g>
+
+      <g class="callout" aria-hidden="true">
+        <path d="M250 41 288 30h54" fill="none" stroke="currentColor" stroke-width=".8" />
+        <circle cx="250" cy="41" r="2.6" fill="currentColor" />
+      </g>
+    </svg>
+  </div>
+  <figcaption class="annotation">
+    <span><i aria-hidden="true"></i> Geometría paramétrica</span>
+    <span class="caption-note">19 curvas · 3 lóbulos</span>
+  </figcaption>
+</figure>
+
+<style>
+  .plate {
+    inline-size: 100%;
+    max-inline-size: 35rem;
+    justify-self: end;
+    border: 1px solid var(--rule);
+    background: var(--parchment);
+  }
+
+  .drawing {
+    padding: clamp(0.28rem, 1vw, 0.75rem);
+  }
+
+  svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    color: var(--steel);
+  }
+
+  .curves {
+    stroke: var(--ink);
+    stroke-opacity: 0.79;
+  }
+
+  .tracer {
+    stroke: var(--carmine);
+    stroke-opacity: 1;
+    stroke-width: 1.85;
+  }
+
+  .callout {
+    color: var(--carmine);
+  }
+
+  .chart-labels {
+    color: var(--muted-ink);
+    font: 13px var(--font-note);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.8rem clamp(0.65rem, 2.5vw, 1.2rem);
+    border-block-start: 1px solid var(--rule);
+    color: var(--muted-ink);
+    letter-spacing: 0.07em;
+  }
+
+  figcaption span:first-child {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  i {
+    display: inline-block;
+    inline-size: 0.46rem;
+    block-size: 0.46rem;
+    margin-inline-end: 0.25rem;
+    background: var(--carmine);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 49rem) {
+    .plate {
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 28rem) {
+    figcaption {
+      font-size: 0.6875rem;
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ const portrait = import.meta.env.BASE_URL + 'images/intro/01-intacta.webp';
   <div class="world" aria-hidden="true">
     <div class="portrait">
       <img class="face" src={portrait} width="632" height="742" alt="" fetchpriority="high" />
-      <img class="cap" src={portrait} width="632" height="742" alt="" />
+      <div class="lid"><img class="cap" src={portrait} width="632" height="742" alt="" /></div>
     </div>
   </div>
   <header><span>Mario Úbeda</span><button id="skip">Omitir intro ↗</button></header>
@@ -17,7 +17,7 @@ const portrait = import.meta.env.BASE_URL + 'images/intro/01-intacta.webp';
   const main = document.querySelector<HTMLElement>('main')!;
   const portrait = intro.querySelector<HTMLElement>('.portrait')!;
   const world = intro.querySelector<HTMLElement>('.world')!;
-  const cap = intro.querySelector<HTMLElement>('.cap')!;
+  const cap = intro.querySelector<HTMLElement>('.lid')!;
   const credits = intro.querySelector<HTMLElement>('.credits')!;
   const enter = document.querySelector<HTMLButtonElement>('#enter')!;
   const skip = document.querySelector<HTMLButtonElement>('#skip')!;
@@ -54,6 +54,7 @@ const portrait = import.meta.env.BASE_URL + 'images/intro/01-intacta.webp';
       const cy = y + (innerHeight/2-y)*lift;
       world.style.transformOrigin = x + 'px ' + y + 'px';
       world.style.transform = 'translate('+ (cx-x)+'px,'+(cy-y)+'px) scale('+zoom+')';
+      cap.style.setProperty("--lift", String(lift));
       cap.style.transform = 'perspective(700px) translate('+(-7*lift)+'%,'+(-20*lift)+'%) rotate('+(-12*lift)+'deg) rotateX('+(22*lift)+'deg)';
       const rx = Math.max(.01, box.width*.17*lift*zoom);
       const openingY = cy + box.height * .027 * (1-lift) * zoom;

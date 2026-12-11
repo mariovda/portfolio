@@ -15,8 +15,8 @@ header{position:absolute;inset:0 6vw auto;display:flex;align-items:center;justif
 .world{position:absolute;inset:0;pointer-events:none}
 .portrait{position:absolute;width:min(56vw,75vh);aspect-ratio:632/742;right:5%;top:50%;translate:0 -47%;mask-image:radial-gradient(ellipse 66% 68% at 50% 49%,black 58%,transparent 99%)}
 .portrait img{position:absolute;inset:0;width:100%;height:auto}
-.face{clip-path:polygon(0 42%,22% 40%,32% 35%,45% 31%,58% 27%,72% 25%,100% 25%,100% 100%,0 100%)}
-.cap{clip-path:polygon(0 0,100% 0,100% 25.15%,72% 25.15%,58% 27.15%,45% 31.15%,32% 35.15%,22% 40.15%,0 42.15%)}
+.face{clip-path:polygon(0 0,23% 0,23% 35%,28% 39%,32% 35%,45% 31%,58% 27%,72% 25%,79% 26%,82% 19%,82% 0,100% 0,100% 100%,0 100%)}
+.cap{clip-path:polygon(23% 0,82% 0,82% 19%,79% 26.15%,72% 25.15%,58% 27.15%,45% 31.15%,32% 35.15%,28% 39.15%,23% 35%)}
 .credits{position:absolute;left:8vw;top:50%;translate:0 -42%}
 .credits .label{color:#d8b489}
 h2 em{font-weight:normal;color:#d0bb9f}
@@ -24,3 +24,4 @@ h2 em{font-weight:normal;color:#d0bb9f}
 #enter span{color:#dfbd8e}
 @media(max-width:700px){header{padding:.65rem 0}.portrait{width:min(88vw,54svh);top:9%;right:1%;translate:0 0}.credits{top:auto;bottom:5%;translate:0 0}.credits h2{font-size:clamp(3.75rem,13vw,6rem)}}
 @media(max-height:480px) and (orientation:landscape){.credits h2{font-size:3.5rem}.credits{top:55%}}
+.lid{position:absolute;inset:0}.lid::before{content:'';position:absolute;left:28%;top:28.2%;width:50%;height:6%;border-radius:50%;rotate:-17deg;background:linear-gradient(180deg,#655b52,#332e29 76%,#8c8173);opacity:var(--lift,0)}

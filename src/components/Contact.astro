@@ -1,0 +1,11 @@
+---
+import {contact} from '../data/professional';
+---
+<h3>Prácticas y colaboraciones</h3>
+{Object.values(contact).some(Boolean) ? <nav aria-label="Contacto profesional">
+{contact.cv && <a href={contact.cv} download>Descargar CV</a>}
+{contact.github && <a href={contact.github}>GitHub</a>}
+{contact.email && <a href={'mailto:'+contact.email}>Correo electrónico</a>}
+{contact.linkedin && <a href={contact.linkedin}>LinkedIn</a>}
+</nav> : <p>El CV y las vías de contacto están pendientes de confirmación.</p>}
+<a class="text-link" href="#inicio">Volver a los espacios ↑</a>

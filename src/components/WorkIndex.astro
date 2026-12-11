@@ -1,0 +1,9 @@
+---
+import { projects } from '../data/professional';
+---
+<h3>Cuaderno de proyectos</h3>
+{projects.length ? projects.map(p => <details><summary>{p.title}</summary>
+  <dl>{[['Problema',p.problem],['Solución',p.solution],['Tecnologías',p.technologies?.join(' · ')],['Arquitectura',p.architecture],['Mi contribución',p.contribution],['Resultados',p.results]].map(([label,value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  {p.repository && <a class="text-link" href={p.repository}>Repositorio</a>}
+  {p.demo && <a class="text-link" href={p.demo}>Demostración</a>}
+</details>) : <p>La selección de trabajos está pendiente de publicación.</p>}

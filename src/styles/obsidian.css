@@ -70,3 +70,9 @@ footer { border-top:1px solid var(--line); border-bottom:0; }
  .formacion .room-copy{order:1}.formacion .scene{order:2}
  .contacto {text-align:left}.contacto p{margin:0}
 }
+.room{position:relative;scroll-margin-top:3.3rem}
+.section-nav{position:sticky;top:0;z-index:1;display:flex;justify-content:center;gap:clamp(.65rem,3vw,2.4rem);background:var(--obsidian);border-block:1px solid var(--line)}
+.section-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:.84rem}
+.personal-note+p+p{margin-top:1rem}
+.laboratorio .scene{align-self:start}
+.contacto nav{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}

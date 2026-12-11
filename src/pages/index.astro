@@ -2,17 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import Intro from '../components/Intro.astro';
 import Atlas from '../components/Atlas.astro';
+import Fractal from '../components/Fractal.astro';
+import WorkIndex from '../components/WorkIndex.astro';
+import Contact from '../components/Contact.astro';
 import Room from '../components/Room.astro';
 import '../styles/obsidian.css';
 ---
 <Layout title="Inside My Mind · Mario Úbeda" description="Perfil, formación e intereses de Mario Úbeda, estudiante de Ingeniería Informática en la UCLM.">
   <main id="contenido" tabindex="-1">
     <Atlas />
-    <Room index={0}><p class="personal-note">Me interesan las preguntas que conectan las matemáticas con la informática.</p><p>La lógica y la estrategia son dos formas de acercarme a esos problemas. En la universidad he orientado mi formación hacia las Tecnologías de la Información, con una estancia Erasmus en Padova.</p></Room>
-    <Room index={1}><dl class="academic"><div><dt>Universidad</dt><dd>Ingeniería Informática<small>UCLM · Cuarto curso · Tecnologías de la Información</small></dd></div><div><dt>Internacional</dt><dd>Erasmus en Padova<small>Italia</small></dd></div><div><dt>En preparación</dt><dd>Microsoft Azure AZ-104</dd></div></dl></Room>
-    <Room index={2}><h3>Índice de proyectos</h3><p>La selección de trabajos está pendiente de publicación.</p><a class="text-link" href="#laboratorio">Explorar el laboratorio ↓</a></Room>
-    <Room index={3}><h3>Líneas de interés</h3><ul class="interests"><li>Inteligencia artificial</li><li>Matemáticas y lógica</li><li>Estrategia</li><li>Computación en la nube</li></ul></Room>
-    <Room index={4}><p>El CV y las vías de contacto estarán disponibles aquí cuando estén confirmados.</p><a class="text-link" href="#inicio">Volver a la portada ↑</a></Room>
+    <nav class="section-nav" aria-label="Accesos del recorrido"><a href="#inicio">↑ Plano</a><a href="#formacion">Formación</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+    <Room index={0}><p class="personal-note">Música, ajedrez y una ventana a Padova.</p><p>El tocadiscos recoge mi interés por la música. En el tablero, la estrategia se cruza con otra de mis inquietudes, el razonamiento lógico. Los cuadros evocan mi estancia Erasmus en Padova.</p><p>El escritorio reúne lo que estudio hoy: informática, matemáticas y computación en la nube.</p></Room>
+    <Room index={1}><dl class="academic"><div><dt>Universidad</dt><dd>Ingeniería Informática<small>Universidad de Castilla-La Mancha · Cuarto curso · Tecnologías de la Información</small></dd></div><div><dt>Internacional</dt><dd>Erasmus en Padova<small>Italia</small></dd></div><div><dt>En preparación</dt><dd>Microsoft Azure AZ-104<small>Formación técnica en administración de Azure</small></dd></div><div><dt>Idiomas</dt><dd>Perfil lingüístico pendiente de confirmar</dd></div></dl></Room>
+    <Room index={2}><WorkIndex /></Room>
+    <Room index={3}><p class="meta">Experimento del portfolio</p><Fractal /></Room>
+    <Room index={4}><Contact /></Room>
     <footer><span>Mario Úbeda</span><button id="replay" hidden>↶ Repetir introducción</button></footer>
   </main><Intro />
 </Layout>

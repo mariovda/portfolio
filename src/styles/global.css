@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 :root { --studio: #24211e; --light: #f3f1e9; --accent: #efad74; font-family: "Segoe UI", system-ui, sans-serif; color: #242321; background: #101012; }
 body, p, h1, #film-title { margin: 0; }
-[hidden], body:has(#contenido:target) #intro { display: none !important; }
+[hidden], html:not(.film-ready) body:has(#contenido:target) #intro { display: none !important; }
 button, a { color: inherit; font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
@@ -36,4 +36,4 @@ button { cursor: pointer; }
 
 body:has(#intro:not([hidden])):not(:has(:target)) { overflow:hidden; }
 #intro { z-index:2; }
-body:has(main :target) #intro { display:none; }
+html:not(.film-ready) body:has(main :target) #intro { display:none; }

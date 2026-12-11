@@ -6,5 +6,5 @@ import {projects} from '../data/professional';
   <div><p>{p.technologies.join(' · ')}</p>{p.description && <p>{p.description}</p>}
   <dl>{[['Problema',p.problem],['Solución',p.solution],['Arquitectura',p.architecture],['Contribución personal',p.contribution],['Resultados',p.results],['Documentación',p.evidence]].map(([label,value])=>value&&<div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
   {[...(p.screenshots??[]),...(p.diagrams??[])].map(image=><img src={image.src} alt={image.alt} loading="lazy"/>)}
-  {p.repository&&<a href={p.repository}>Repositorio</a>} {p.demo&&<a href={p.demo}>Demostración</a>}</div>
+  {p.repository?.public&&<a href={p.repository.url}>Repositorio</a>} {p.demo&&<a href={p.demo}>Demostración</a>}</div>
 </article>)}</div>

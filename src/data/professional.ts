@@ -11,7 +11,7 @@ export interface Project {
   contribution?: string;
   results?: string;
   evidence?: string;
-  repository?: string;
+  repository?: { url: string; public: boolean };
   demo?: string;
   screenshots?: Illustration[];
   diagrams?: Illustration[];
@@ -21,11 +21,10 @@ export const projects: Project[] = [
     problem: 'Tramitar solicitudes de cálculo entre componentes distribuidos.',
     solution: 'La calculadora combina middleware, mensajería y validación de solicitudes JSON.',
     technologies: ['Python', 'Apache Kafka', 'ZeroC Ice', 'Docker Compose'],
-    evidence: 'El archivo de pruebas contiene ocho escenarios definidos. Su ejecución está pendiente de verificar.' },
-  { id: 'festivales', title: 'Aplicación de gestión de festivales', context: 'Pendiente de recuperar y documentar', technologies: ['C#', '.NET', 'WPF', 'XAML'] },
-  { id: 'grafos', title: 'Análisis de datos mediante grafos', context: 'Pendiente de recuperar y documentar', technologies: ['Java', 'BFS', 'DFS', 'CSV'] },
-  { id: 'balonmano', title: 'Proyecto web de balonmano', context: 'Documentación y evidencias en revisión', technologies: ['Desarrollo web', 'SEO', 'Keyword Mapping'] },
+    repository: { url: 'https://github.com/mariovda/distributed-calculator', public: false } },
+  { id: 'festivales', title: 'Aplicación de gestión de festivales', context: 'Aplicación de escritorio', repository: { url: 'https://github.com/mariovda/festival-management', public: false }, technologies: ['C#', '.NET', 'WPF', 'XAML'] },
+  { id: 'grafos', title: 'Análisis de datos mediante grafos', context: 'Algoritmos y estructuras de datos', repository: { url: 'https://github.com/mariovda/harry-potter-graph-analysis', public: false }, technologies: ['Java', 'BFS', 'DFS', 'CSV'] },
 ];
 export const contact: { location: string; cv?: string; github?: string; email?: string; linkedin?: string } = {
-  location: 'Ciudad Real, España',
+  github: 'https://github.com/mariovda', location: 'Ciudad Real, España',
 };

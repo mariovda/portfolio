@@ -5,3 +5,5 @@ El salón acompaña un ensayo breve. La biblioteca abre una trayectoria académi
 La entrada utiliza el cartel y el vídeo originales. Las maquetas conservan enlaces HTML, foco visible y transición hacia el interior. El movimiento reducido da acceso directo. Los datos y las vías de ampliación se describen en AGENTS.md.
 Quedan pendientes las evidencias de los proyectos, los resultados comprobados, el CV definitivo y los canales de contacto confirmados.
 Validación V4 en Chrome: reproducción hasta la portada, cinco destinos visibles a 1280 × 800, portada y acceso al laboratorio a 390 × 844. Tras la transición, la página a 320 px conserva el ancho disponible. La consola revisada no mostró errores. Se comprobó la compilación estática con npm.cmd run build.
+
+Publicación profesional: el perfil público de GitHub cierra el recorrido. Los tres trabajos recuperados muestran sus tecnologías y el proyecto de balonmano se incorporará cuando esté terminado. El despacho ilustra la vista previa social. El monograma de Mario identifica la pestaña.

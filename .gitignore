@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+Thumbs.db
+coverage/
+playwright-report/
+test-results/

@@ -1,26 +1,21 @@
 ---
 import '../styles/global.css';
-
-interface Props {
-  title: string;
-  description: string;
-}
-
+interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(base, Astro.site);
+const preview = new URL(base + 'images/spaces/03-proyectos-interior.webp', Astro.site);
 ---
-
 <!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#24211e" />
-    <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}videos/intro-poster.webp`} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <slot />
-  </body>
-</html>
+<html lang="es"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} />
+<meta name="theme-color" content="#101012" /><link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={base+'favicon.svg'} />
+<meta property="og:type" content="website" /><meta property="og:locale" content="es_ES" />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} /><meta property="og:image" content={preview.href} />
+<meta property="og:image:alt" content="Despacho del portfolio Inside My Mind de Mario Úbeda" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" as="image" href={base+'videos/intro-poster.webp'} />
+</head><body><a class="skip-link" href="#contenido">Saltar al contenido</a><slot /></body></html>
